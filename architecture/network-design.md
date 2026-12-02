@@ -20,3 +20,22 @@ eu-west-2 (London)
 
 ## Status
 Design only. Infrastructure not yet provisioned.
+
+
+## Implementation Log
+
+### Custom VPC
+- Name: softocare-dev-vpc
+- Region: eu-west-2
+- IPv4 CIDR: 10.0.0.0/16
+- Tenancy: Default
+- Status: Created and verified
+
+### Automatically provisioned components
+- Main route table
+- Default security group
+- Default network ACL
+
+### Cost considerations
+No NAT gateways, compute instances, public IP
+allocations or databases have been provisioned.
