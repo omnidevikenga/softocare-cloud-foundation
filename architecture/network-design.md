@@ -39,3 +39,15 @@ Design only. Infrastructure not yet provisioned.
 ### Cost considerations
 No NAT gateways, compute instances, public IP
 allocations or databases have been provisioned.
+
+
+## Subnet Implementation
+
+- Public A: 10.0.1.0/24 (eu-west-2a)
+- Private A: 10.0.2.0/24 (eu-west-2a)
+- Private B: 10.0.3.0/24 (eu-west-2b)
+
+All three subnets initially inherit the main route table.
+Internet connectivity has not yet been configured.
+
+Status: Created and verified.
