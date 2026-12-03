@@ -51,3 +51,41 @@ All three subnets initially inherit the main route table.
 Internet connectivity has not yet been configured.
 
 Status: Created and verified.
+
+
+## Internet Gateway and Routing
+
+### Objective
+
+Configure public and private route tables and associate them with their respective subnets.
+
+### Implementation
+
+- Created an internet gateway and attached it to `softocare-dev-vpc`.
+- Created a public route table.
+- Reused the main route table as the private route table.
+- Associated the public and private subnets with their respective route tables.
+
+### Configuration
+
+| Route table | Destination | Target |
+|---|---|---|
+| Public | `10.0.0.0/16` | Local |
+| Public | `0.0.0.0/0` | Internet gateway |
+| Private | `10.0.0.0/16` | Local |
+
+### Reasoning
+
+The public subnet requires a route to the internet gateway to support future internet-facing services.
+
+The private subnets should remain isolated from direct internet access to protect database infrastructure.
+
+Both route tables retain the local route to allow internal VPC communication, subject to security rules.
+
+### Verification
+
+- [x] Internet gateway attached to the VPC.
+- [x] Public and private routes are active.
+- [x] Public subnet associated with the public route table.
+- [x] Both private subnets associated with the private route table.
+- [x] Private route table contains no internet gateway route.
