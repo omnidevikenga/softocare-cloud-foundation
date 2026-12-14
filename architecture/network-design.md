@@ -89,3 +89,63 @@ Both route tables retain the local route to allow internal VPC communication, su
 - [x] Public subnet associated with the public route table.
 - [x] Both private subnets associated with the private route table.
 - [x] Private route table contains no internet gateway route.
+
+- [ ] ## Security Groups
+
+### Objective
+
+Implement resource-level network security by controlling
+inbound and outbound traffic using AWS security groups.
+
+### Backend Security Group
+
+- Name: `softocare-backend-sg`
+- VPC: `softocare-dev-vpc`
+
+| Direction | Protocol | Port | Source/Destination |
+|-----------|----------|------|--------------------|
+| Inbound | TCP | 443 | 0.0.0.0/0 |
+| Outbound | All | All | 0.0.0.0/0 |
+
+The backend permits incoming HTTPS connections.
+SSH access is not enabled.
+
+Outbound traffic is temporarily unrestricted during
+development and will be reviewed before production.
+
+### Database Security Group
+
+- Name: `softocare-db-sg`
+- VPC: `softocare-dev-vpc`
+
+| Direction | Protocol | Port | Source |
+|-----------|----------|------|--------|
+| Inbound | TCP | 5432 | softocare-backend-sg |
+
+No outbound rules are configured.
+
+### Design Reasoning
+
+- Apply the principle of least privilege.
+- Prevent direct public access to the database.
+- Authorise database connections using security group
+  references rather than individual IP addresses.
+- Use stateful security groups to automatically permit
+  response traffic for authorised connections.
+- Separate network routing from resource-level security.
+
+### Verification
+
+- [x] Backend security group created.
+- [x] Database security group created.
+- [x] HTTPS inbound rule configured.
+- [x] PostgreSQL access restricted to backend security group.
+- [x] Database outbound rules removed.
+- [x] Both security groups associated with the Softocare VPC.
+- [ ] Live connectivity testing.
+
+### Status
+
+Configuration completed and verified.
+Live connectivity testing is pending EC2 and database
+deployment.
