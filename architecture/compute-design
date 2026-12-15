@@ -1,0 +1,69 @@
+
+# Compute Architecture
+
+## 1. Objective
+
+Provision a secure AWS EC2 instance to host the Softocare backend application.
+
+## 2. EC2 Configuration
+
+| Component | Configuration |
+|---|---|
+| Instance | softocare-dev-backend |
+| Instance type | t3.micro |
+| Region | eu-west-2 |
+| Operating system | Ubuntu 26.04.1 LTS |
+| Subnet | softocare-public-a |
+| Storage | 8 GiB gp3 |
+| Encryption | Enabled |
+| Security group | softocare-backend-sg |
+| IAM role | softocare-ec2-role |
+
+## 3. Security Design
+
+- Remote access through AWS Systems Manager Session Manager.
+- No inbound SSH access.
+- Dedicated IAM role following least privilege.
+- IMDSv2 enforced.
+- Encrypted EBS storage.
+
+## 4. Network Verification
+
+| Command | Purpose | Result |
+|---|---|---|
+| ip route | Inspect Linux routing | Passed |
+| ping | Test IP connectivity | Passed |
+| getent | Test DNS resolution | Passed |
+| curl | Test HTTPS connectivity | Passed |
+
+## 5. Backend Environment
+
+| Component | Purpose |
+|---|---|
+| Python | Application runtime |
+| pip | Python package management |
+| Git | Version control |
+| venv | Dependency isolation |
+| FastAPI | Backend API framework |
+| Uvicorn | ASGI application server |
+| requirements.txt | Dependency reproducibility |
+
+## 6. Architectural Decisions
+
+- Session Manager removes the need to expose SSH.
+- IAM roles avoid storing permanent AWS credentials on EC2.
+- Virtual environments isolate application dependencies.
+- Pinned dependencies support reproducible deployments.
+
+## 7. Current Limitations
+
+- Application endpoints have not yet been deployed.
+- Database connectivity has not been implemented.
+- Automated deployment and monitoring are pending.
+- Public subnet placement is a development-stage decision.
+
+## 8. Milestone Status
+
+EC2 infrastructure provisioned.
+Network connectivity verified.
+Backend dependencies installed.
